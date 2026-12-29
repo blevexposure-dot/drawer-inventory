@@ -13,7 +13,7 @@ import {
   ScanLine,
 } from "lucide-react";
 import type { DrawerWithItems } from "@/types/inventory";
-import { parseDrawerCodeFromQr } from "@/lib/qr-utils";
+import { parseScanTarget } from "@/lib/qr-utils";
 import { SiteHeader } from "@/components/SiteHeader";
 
 interface QrScannerClientProps {
@@ -30,7 +30,7 @@ export function QrScannerClient({ drawers, backendMode }: QrScannerClientProps) 
 
   const [cameraActive, setCameraActive] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string>(
-    "Start your device camera or upload a QR label photo to jump directly to a drawer."
+    "Start your device camera or upload a QR label photo to jump directly to a compartment or drawer."
   );
   const [error, setError] = useState<string | null>(null);
   const [manualCode, setManualCode] = useState("");
@@ -52,14 +52,14 @@ export function QrScannerClient({ drawers, backendMode }: QrScannerClientProps) 
   }, []);
 
   const handleDecodedPayload = (raw: string) => {
-    const code = parseDrawerCodeFromQr(raw);
-    if (!code) {
-      setError(`Scanned QR "${raw}" does not match a valid drawer code or URL.`);
+    const targetPath = parseScanTarget(raw);
+    if (!targetPath) {
+      setError(`Scanned QR "${raw}" does not match a valid bay or drawer link.`);
       return;
     }
     stopCamera();
-    setStatusMessage(`Detected drawer ${code} — opening…`);
-    router.push(`/drawer/${encodeURIComponent(code)}`);
+    setStatusMessage(`Detected ${targetPath} — opening…`);
+    router.push(targetPath);
   };
 
   const startCamera = async () => {

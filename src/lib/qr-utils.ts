@@ -28,6 +28,40 @@ export async function generateQrDataUrl(
  * Extracts a drawer code from a scanned QR payload.
  * Supports full URLs like https://app.example.com/drawer/A-01 or bare codes like A-01.
  */
+export function parseScanTarget(payload: string): string | null {
+  const trimmed = payload.trim();
+  if (!trimmed) return null;
+
+  try {
+    const parsedUrl = new URL(trimmed);
+    const bayMatch = parsedUrl.pathname.match(/\/bay\/([^/?#]+)/i);
+    if (bayMatch?.[1]) {
+      return `/bay/${encodeURIComponent(decodeURIComponent(bayMatch[1]).toLowerCase())}`;
+    }
+    const drawerMatch = parsedUrl.pathname.match(/\/drawer\/([^/?#]+)/i);
+    if (drawerMatch?.[1]) {
+      return `/drawer/${encodeURIComponent(decodeURIComponent(drawerMatch[1]).trim().toUpperCase())}`;
+    }
+    if (parsedUrl.pathname === "/" || parsedUrl.pathname === "") {
+      return "/";
+    }
+  } catch {
+    // Not a full URL — inspect relative path or bare code
+  }
+
+  const bayPath = trimmed.match(/\/bay\/([^/?#]+)/i);
+  if (bayPath?.[1]) {
+    return `/bay/${encodeURIComponent(decodeURIComponent(bayPath[1]).toLowerCase())}`;
+  }
+
+  const drawerCode = parseDrawerCodeFromQr(trimmed);
+  if (drawerCode) {
+    return `/drawer/${encodeURIComponent(drawerCode)}`;
+  }
+
+  return null;
+}
+
 export function parseDrawerCodeFromQr(payload: string): string | null {
   const trimmed = payload.trim();
   if (!trimmed) return null;
