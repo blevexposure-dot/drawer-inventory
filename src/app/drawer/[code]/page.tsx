@@ -22,13 +22,13 @@ export async function generateMetadata({
 
   if (!detail) {
     return {
-      title: `Register Drawer ${normalized} — DrawerIndex`,
-      description: `Claim and register QR drawer ${normalized} in DrawerIndex.`,
+      title: `Register Drawer ${normalized} — USAR 85 Inventory`,
+      description: `Claim and register QR drawer ${normalized} in USAR 85 Inventory.`,
     };
   }
 
   return {
-    title: `${detail.drawer.code} · ${detail.drawer.name} — DrawerIndex`,
+    title: `${detail.drawer.code} · ${detail.drawer.name} — USAR 85 Inventory`,
     description:
       detail.drawer.description ||
       `Live inventory contents for drawer ${detail.drawer.code} (${detail.drawer.itemCount} items).`,

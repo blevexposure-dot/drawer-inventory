@@ -19,10 +19,10 @@ export async function generateMetadata({
   const bay = groupDrawersByBay(drawers).find((b) => b.slug === decoded);
 
   if (!bay) {
-    return { title: "Compartment Bay — DrawerIndex" };
+    return { title: "Compartment Bay — USAR 85 Inventory" };
   }
   return {
-    title: `${bay.title} — DrawerIndex`,
+    title: `${bay.title} — USAR 85 Inventory`,
     description: `Compartment overview and drawers inside ${bay.title} (${bay.drawers.length} drawers).`,
   };
 }

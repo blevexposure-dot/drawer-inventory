@@ -22,7 +22,7 @@ export function SiteHeader({ syncStatus, backendMode }: SiteHeaderProps) {
           <span className="brand-mark" aria-hidden="true">
             <Box size={16} strokeWidth={2.2} />
           </span>
-          <span>DrawerIndex</span>
+          <span>USAR 85 Inventory</span>
         </Link>
 
         <nav className="header-nav" aria-label="Primary navigation">

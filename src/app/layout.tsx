@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DrawerIndex — QR Hardware & Studio Inventory",
+  title: "USAR 85 Inventory — Utility Truck QR Compartment & Drawer System",
   description:
-    "Public-facing QR drawer inventory powered by Next.js and Supabase with cloud photo storage and real-time multi-device sync.",
+    "Public-facing QR truck compartment and drawer inventory powered by Next.js and Supabase with multi-layer photos, tool links, and real-time sync.",
 };
 
 export default function RootLayout({

@@ -6,7 +6,7 @@ import type { DrawerWithItems } from "@/types/inventory";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Printable QR Labels — DrawerIndex",
+  title: "Printable QR Labels — USAR 85 Inventory",
   description:
     "Generate and print scannable QR code labels for every drawer in your inventory.",
 };

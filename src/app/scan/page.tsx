@@ -6,7 +6,7 @@ import type { DrawerWithItems } from "@/types/inventory";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Scan Drawer QR — DrawerIndex",
+  title: "Scan Drawer QR — USAR 85 Inventory",
   description:
     "Scan a physical drawer QR label using your camera or upload a QR image to jump straight to that drawer's live inventory.",
 };

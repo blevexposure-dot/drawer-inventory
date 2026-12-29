@@ -140,7 +140,7 @@ export function CatalogClient({
         <section className="catalog-hero">
           <div className="catalog-hero-row">
             <div>
-              <h1 className="page-title">Utility Truck Compartment Index</h1>
+              <h1 className="page-title">USAR 85 Inventory</h1>
               <p className="page-subtitle">
                 Scan any compartment drawer QR code to view stacked tray photo
                 layers, check tool counts, open manuals or reorder links, and
