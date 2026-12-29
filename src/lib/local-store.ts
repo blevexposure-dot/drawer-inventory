@@ -15,8 +15,11 @@ export interface LocalDatabase {
   activity: ActivityEntry[];
 }
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "drawer-index-data")
+  : path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "local-inventory.json");
+let memoryCache: LocalDatabase | null = null;
 
 function createSeedDatabase(): LocalDatabase {
   const now = new Date();
@@ -491,11 +494,15 @@ function createSeedDatabase(): LocalDatabase {
 let writeQueue = Promise.resolve();
 
 export async function readLocalDatabase(): Promise<LocalDatabase> {
+  if (memoryCache) {
+    return memoryCache;
+  }
+
   try {
     const raw = await fs.readFile(DATA_FILE, "utf8");
     const parsed = JSON.parse(raw) as Partial<LocalDatabase>;
     if (Array.isArray(parsed.drawers) && Array.isArray(parsed.items)) {
-      return {
+      memoryCache = {
         drawers: parsed.drawers.map((d) => ({
           ...d,
           compartment: d.compartment || "Bay 1",
@@ -512,22 +519,29 @@ export async function readLocalDatabase(): Promise<LocalDatabase> {
         })),
         activity: Array.isArray(parsed.activity) ? parsed.activity : [],
       };
+      return memoryCache;
     }
   } catch {
     // Seed fresh database on first run
   }
 
   const seeded = createSeedDatabase();
+  memoryCache = seeded;
   await writeLocalDatabase(seeded);
   return seeded;
 }
 
 export async function writeLocalDatabase(db: LocalDatabase): Promise<void> {
+  memoryCache = db;
   writeQueue = writeQueue.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const tempPath = `${DATA_FILE}.tmp`;
-    await fs.writeFile(tempPath, JSON.stringify(db, null, 2), "utf8");
-    await fs.rename(tempPath, DATA_FILE);
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      const tempPath = `${DATA_FILE}.tmp`;
+      await fs.writeFile(tempPath, JSON.stringify(db, null, 2), "utf8");
+      await fs.rename(tempPath, DATA_FILE);
+    } catch {
+      // Fall back to in-memory cache if filesystem is read-only
+    }
   });
   return writeQueue;
 }

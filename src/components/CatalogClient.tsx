@@ -24,6 +24,7 @@ interface CatalogClientProps {
   initialDrawers: DrawerWithItems[];
   initialActivity: ActivityEntry[];
   backendMode: "supabase" | "local";
+  initialError?: string | null;
 }
 
 function formatRelativeTime(iso: string): string {
@@ -43,6 +44,7 @@ export function CatalogClient({
   initialDrawers,
   initialActivity,
   backendMode,
+  initialError,
 }: CatalogClientProps) {
   const [drawers, setDrawers] = useState<DrawerWithItems[]>(initialDrawers);
   const [activity, setActivity] = useState<ActivityEntry[]>(initialActivity);
@@ -130,6 +132,11 @@ export function CatalogClient({
       <SiteHeader syncStatus={syncStatus} backendMode={backendMode} />
 
       <main className="main-container">
+        {initialError && (
+          <div className="error-banner" style={{ marginBottom: "1rem" }}>
+            <strong>Database connection error:</strong> {initialError}
+          </div>
+        )}
         <section className="catalog-hero">
           <div className="catalog-hero-row">
             <div>
